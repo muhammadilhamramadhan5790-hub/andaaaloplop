@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Yolanda Abigail Heryanto ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for Heart Confetti effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        romantic: {
+                            50: '#FFF5F5',
+                            100: '#FFE3E3',
+                            200: '#FFC9C9',
+                            300: '#FFA8A8',
+                            400: '#FF8787',
+                            500: '#FF6B6B',
+                            600: '#FA5252',
+                            dark: '#D03B52',
+                            pastel: '#FFD1DC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        cursive: ['Dancing Script', 'cursive'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom animations & fine-tunings */
+        body {
+            background: linear-gradient(135deg, #FFE4E1 0%, #FFF0F5 50%, #FFD1DC 100%);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Glassmorphism utility */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.3);
+        }
+
+        .glass-letter {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 15px 45px rgba(219, 112, 147, 0.15);
+        }
+
+        /* Envelope Animations */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+
+        .envelope {
+            position: relative;
+            background-color: #fca5a5; /* Red-300 */
+            box-shadow: 0 20px 40px rgba(220, 38, 38, 0.15);
+            transition: transform 0.5s ease;
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 150px 100px 150px;
+            border-color: transparent transparent #fecaca transparent; /* Red-200 */
+            z-index: 30;
+        }
+
+        @media (max-width: 640px) {
+            .envelope::before {
+                border-width: 0 130px 85px 130px;
+            }
+        }
+
+        /* Glowing Pulse */
+        .glow-pulse {
+            animation: glow 2s infinite ease-in-out;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(244, 63, 94, 0.4), 0 8px 32px 0 rgba(255, 182, 193, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(244, 63, 94, 0.8), 0 8px 32px 0 rgba(255, 182, 193, 0.5);
+                transform: scale(1.02);
+            }
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: absolute;
+            background: radial-gradient(circle, #fff 10%, transparent 80%);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: sparkleAnim 1.5s infinite ease-in-out;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1) rotate(180deg); opacity: 0.9; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        /* Cursor typing indicator */
+        .typed-cursor {
+            opacity: 1;
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Floating effect for ambient design */
+        .floating-heart-bg {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            font-size: 1.5rem;
+            animation: floatUp 12s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between items-center px-4 overflow-y-auto select-none font-sans py-8">
+
+    <!-- Canvas background for smooth hearts & interactive elements -->
+    <canvas id="heartCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Header Section (Invisible/Minimised once open) -->
+    <header class="w-full text-center z-10 py-4 transition-all duration-500" id="headerSection">
+        <h1 class="font-serif italic text-romantic-dark text-xl md:text-2xl tracking-wider opacity-90">With All My Love</h1>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full flex-1 flex flex-col justify-center items-center z-10 my-6">
+        
+        <!-- INITIAL ENVELOPE SCREEN -->
+        <div id="envelopeScreen" class="flex flex-col items-center justify-center transition-all duration-700 ease-in-out">
+            
+            <!-- Beautiful 3D Glowing Envelope -->
+            <div onclick="openLetter()" id="envelopeContainer" class="envelope-wrapper cursor-pointer transform hover:scale-105 active:scale-95 transition-all duration-300">
+                <!-- Envelope Body -->
+                <div class="envelope glow-pulse w-[260px] h-[170px] sm:w-[300px] sm:h-[190px] rounded-b-2xl flex items-center justify-center border-t border-white/20">
+                    
+                    <!-- Back Layer / Flaps -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-pink-300 to-rose-400 rounded-b-2xl overflow-hidden z-10">
+                        <!-- Diagonal fold lines for realistic envelope look -->
+                        <div class="absolute bottom-0 left-0 w-0 h-0 border-style:solid border-l-[130px] border-r-[130px] border-b-[85px] border-l-transparent border-r-transparent border-b-rose-300/40 sm:border-l-[150px] sm:border-r-[150px] sm:border-b-[95px] z-20"></div>
+                        <div class="absolute bottom-0 left-0 w-[50%] h-[75%] border-r border-rose-300/30 transform origin-bottom-left rotate-12 z-15"></div>
+                        <div class="absolute bottom-0 right-0 w-[50%] h-[75%] border-l border-rose-300/30 transform origin-bottom-right -rotate-12 z-15"></div>
+                    </div>
+
+                    <!-- Glowing Heart Seal -->
+                    <div class="relative z-40 transform hover:scale-125 transition-transform duration-300 flex flex-col items-center">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg border border-pink-200">
+                            <i class="fa-solid fa-heart text-romantic-500 text-3xl animate-pulse"></i>
+                        </div>
+                        <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
+                        </span>
+                    </div>
+
+                    <!-- Front Envelope Top Flap (Closed State) -->
+                    <div id="envelopeFlap" class="absolute top-0 left-0 w-0 h-0 border-l-[130px] border-r-[130px] border-t-[85px] border-t-rose-400 border-l-transparent border-r-transparent origin-top transition-transform duration-700 ease-out z-30 sm:border-l-[150px] sm:border-r-[150px] sm:border-t-[95px]"></div>
+                </div>
+            </div>
+
+            <!-- Call to action text -->
+            <div class="mt-8 text-center animate-bounce">
+                <p class="text-romantic-dark font-semibold text-lg md:text-xl drop-shadow-sm tracking-wide">
+                    Klik suratnya ya, Sayang ❤️
+                </p>
+                <p class="text-pink-500 text-xs md:text-sm mt-1 opacity-75">Spesial Untuk Yolanda Abigail Heryanto</p>
+            </div>
+        </div>
+
+        <!-- ROMANTIC LETTER SCREEN (Initially Hidden) -->
+        <div id="letterScreen" class="hidden w-full max-w-xl flex-col items-center transition-all duration-1000 ease-in-out transform scale-95 opacity-0">
+            
+            <!-- Glassmorphic Premium Letter Card -->
+            <div class="glass-letter w-full rounded-3xl p-6 md:p-10 relative overflow-hidden transition-all duration-500">
+                
+                <!-- Decorative Sparkle Nodes -->
+                <div class="sparkle" style="top: 10%; left: 15%; width: 15px; height: 15px; animation-delay: 0.1s;"></div>
+                <div class="sparkle" style="top: 25%; right: 10%; width: 20px; height: 20px; animation-delay: 0.5s;"></div>
+                <div class="sparkle" style="bottom: 15%; left: 8%; width: 12px; height: 12px; animation-delay: 0.8s;"></div>
+                <div class="sparkle" style="bottom: 30%; right: 18%; width: 18px; height: 18px; animation-delay: 0.3s;"></div>
+
+                <!-- Letter Header Decorative Ribbon -->
+                <div class="flex justify-center mb-6">
+                    <div class="h-[2px] w-12 bg-romantic-300 my-auto"></div>
+                    <i class="fa-solid fa-heart text-romantic-400 mx-4 text-xl"></i>
+                    <div class="h-[2px] w-12 bg-romantic-300 my-auto"></div>
+                </div>
+
+                <!-- Letter Body containing Text (with dynamic typewriter effect) -->
+                <div class="text-romantic-dark font-medium leading-relaxed text-left text-sm md:text-base space-y-4">
+                    <p id="typewriterTarget" class="font-sans whitespace-pre-line text-slate-800 leading-7 md:leading-8">
+                        <!-- Typewriter text will render here -->
+                    </p>
+                    <span id="typingCursor" class="typed-cursor text-romantic-500 font-bold">|</span>
+                </div>
+
+                <!-- Custom Signature with Cursive Font -->
+                <div id="signatureBlock" class="mt-8 text-right opacity-0 transition-opacity duration-1000">
+                    <p class="font-cursive text-3xl md:text-4xl text-romantic-600 mt-2">Selamanya Sayang Kamu,</p>
+                    <p class="font-serif text-xs uppercase tracking-widest text-romantic-dark opacity-60 mt-2">Your One & Only ❤️</p>
+                </div>
+            </div>
+
+            <!-- VIRTUAL HUG BUTTON -->
+            <div id="actionArea" class="mt-8 opacity-0 transition-all duration-1000 translate-y-4 flex flex-col items-center w-full">
+                <button onclick="sendVirtualHug()" class="px-8 py-4 bg-gradient-to-r from-pink-400 to-rose-500 hover:from-pink-500 hover:to-rose-600 text-white font-semibold rounded-full shadow-lg hover:shadow-xl active:scale-95 transition-all duration-300 flex items-center space-x-2 text-base md:text-lg border-2 border-white/40 mb-10">
+                    <span>Peluk Virtual</span>
+                    <span class="text-xl">🤍</span>
+                </button>
+
+                <!-- NEW INTERACTIVE GEMINI AI SECTION -->
+                <div class="w-full glass-card rounded-2xl p-6 md:p-8 border border-white/50 text-center relative overflow-hidden transition-all duration-500">
+                    <!-- Subtle decorative background sparkles -->
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-rose-200/40 rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-pink-200/40 rounded-full blur-2xl"></div>
+                    
+                    <h4 class="font-serif italic text-romantic-dark text-lg md:text-xl font-bold mb-2 flex items-center justify-center gap-2">
+                        <span>✨ Kotak Bisikan Hati Yolanda ✨</span>
+                    </h4>
+                    <p class="text-xs md:text-sm text-slate-600 mb-4">
+                        Ada yang mau kamu bisikkan padaku, sayang? Katakan apa saja (misal: "Aku lelah hari ini", "Gombalin aku", atau "Kangen"), bintang ajaib kita akan membalasnya secara romantis! 💖
+                    </p>
+
+                    <!-- Text Input Area -->
+                    <textarea id="aiInput" rows="2" class="w-full p-4 rounded-xl border border-pink-200 focus:border-rose-400 focus:ring-1 focus:ring-rose-400 bg-white/60 text-slate-800 text-sm placeholder-slate-400 outline-none resize-none transition-all duration-300" placeholder="Ketik perasaanmu di sini, sayang..."></textarea>
+                    
+                    <!-- Quick Preset Mood Pills -->
+                    <div class="flex flex-wrap gap-2 justify-center my-3">
+                        <button onclick="setPreset('Gombalin aku dong! 😍')" class="text-xs px-3 py-1.5 rounded-full bg-white/80 hover:bg-pink-100 text-romantic-dark border border-pink-200/60 transition-all">Gombalin Aku 😍</button>
+                        <button onclick="setPreset('Aku capek banget hari ini... 🥺')" class="text-xs px-3 py-1.5 rounded-full bg-white/80 hover:bg-pink-100 text-romantic-dark border border-pink-200/60 transition-all">Lagi Capek 🥺</button>
+                        <button onclick="setPreset('Aku kangen berat sama kamu! ❤️')" class="text-xs px-3 py-1.5 rounded-full bg-white/80 hover:bg-pink-100 text-romantic-dark border border-pink-200/60 transition-all">Kangen Berat ❤️</button>
+                    </div>
+
+                    <!-- Gemini AI Submit Button with sparkles -->
+                    <button onclick="askGemini()" id="aiSubmitBtn" class="w-full mt-2 py-3 px-6 bg-gradient-to-r from-rose-400 to-pink-500 hover:from-rose-500 hover:to-pink-600 text-white font-semibold rounded-xl shadow-md hover:shadow-lg active:scale-95 transition-all duration-300 flex items-center justify-center space-x-2">
+                        <span id="aiBtnText">✨ Bisikkan ke Bintang ✨</span>
+                        <div id="aiSpinner" class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin hidden"></div>
+                    </button>
+
+                    <!-- Beautiful response area -->
+                    <div id="aiResponseContainer" class="hidden mt-6 text-left border-t border-pink-200/60 pt-4 transition-all duration-500">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="flex h-2 w-2 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
+                            </span>
+                            <span class="text-xs font-serif italic text-romantic-dark font-semibold">Balasan untuk Yolanda:</span>
+                        </div>
+                        <div class="p-4 bg-white/80 rounded-xl border border-pink-100 text-slate-800 text-sm leading-relaxed whitespace-pre-line font-medium min-h-[50px] shadow-sm relative">
+                            <p id="aiResponseText"></p>
+                            <!-- Mini floating sparkles inside reply -->
+                            <div class="absolute -top-2 -right-2 text-rose-400 animate-bounce">✨</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER MUSIC INTERACTION & CREDITS -->
+    <footer class="w-full flex justify-between items-center z-10 max-w-6xl px-4 mt-auto">
+        <p class="text-[10px] md:text-xs text-romantic-dark opacity-60 font-sans">Dibuat khusus untuk Yolanda Abigail Heryanto</p>
+        
+        <!-- Premium Music Control Button -->
+        <button onclick="toggleMusic()" id="musicBtn" class="flex items-center space-x-2 bg-white/70 hover:bg-white/95 text-romantic-dark p-3 rounded-full shadow-md transition-all duration-300 border border-pink-100 group">
+            <div class="relative w-5 h-5 flex items-center justify-center">
+                <i id="musicIcon" class="fa-solid fa-music text-sm group-hover:scale-110 transition-transform"></i>
+                <div id="musicPulse" class="absolute inset-0 rounded-full border border-pink-400 opacity-0 animate-ping"></div>
+            </div>
+            <span class="text-xs font-semibold pr-1 hidden md:inline" id="musicLabel">Putar Musik</span>
+        </button>
+    </footer>
+
+    <!-- GIANT VIRTUAL HUG MODAL (Initially Hidden) -->
+    <div id="hugModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30 backdrop-blur-sm hidden opacity-0 transition-all duration-500">
+        <div class="glass-card max-w-md w-full rounded-3xl p-8 text-center border-2 border-white/80 shadow-2xl transform scale-90 transition-transform duration-500" id="hugModalCard">
+            <!-- Modal Icon Header -->
+            <div class="w-20 h-20 bg-gradient-to-br from-pink-100 to-rose-200 rounded-full flex items-center justify-center mx-auto mb-6 border border-pink-300 shadow-md">
+                <i class="fa-solid fa-face-smile-wink text-romantic-dark text-4xl animate-bounce"></i>
+            </div>
+            <!-- Modal Title -->
+            <h3 class="font-serif text-2xl text-romantic-600 font-bold mb-4">Virtual Hug Sent! 🤗</h3>
+            <!-- Modal Message -->
+            <p class="text-slate-700 leading-relaxed text-sm md:text-base font-medium mb-6">
+                "Sending the biggest hug for my beautiful girl, <span class="text-romantic-dark font-bold">Yolanda Abigail Heryanto</span>. 🤍❤️"
+            </p>
+            <!-- Close Button -->
+            <button onclick="closeHugModal()" class="w-full py-3 bg-romantic-dark hover:bg-rose-700 text-white font-semibold rounded-2xl transition-all duration-300 shadow-md">
+                Terima Pelukan ❤️
+            </button>
+        </div>
+    </div>
+
+    <!-- AUDIO SYNTHESIZER / MUSIC BOX SCRIPT -->
+    <script>
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let nextNoteTime = 0.0;
+        let musicTimer = null;
+        let noteIndex = 0;
+
+        const melodyPattern = [
+            { note: "E5", dur: 0.5 }, { note: "G5", dur: 0.5 }, { note: "C6", dur: 1.0 }, { note: "B5", dur: 1.0 },
+            { note: "A5", dur: 0.5 }, { note: "C6", dur: 0.5 }, { note: "F6", dur: 1.0 }, { note: "E6", dur: 1.0 },
+            { note: "D6", dur: 0.5 }, { note: "F6", dur: 0.5 }, { note: "A6", dur: 1.0 }, { note: "G6", dur: 1.0 },
+            { note: "G5", dur: 0.5 }, { note: "B5", dur: 0.5 }, { note: "D6", dur: 1.0 }, { note: "C6", dur: 1.0 },
+        ];
+
+        const noteFreqs = {
+            "C4": 261.63, "D4": 293.66, "E4": 329.63, "F4": 349.23, "G4": 392.00, "A4": 440.00, "B4": 493.88,
+            "C5": 523.25, "D5": 587.33, "E5": 659.25, "F5": 698.46, "G5": 783.99, "A5": 880.00, "B5": 987.77,
+            "C6": 1046.50, "D6": 1174.66, "E6": 1318.51, "F6": 1396.91, "G6": 1567.98, "A6": 1760.00, "B6": 1975.53
+        };
+
+        function playTone(freq, startTime, duration) {
+            if (!audioCtx) return;
+            
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.type = 'sine';
+            
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            lfo.frequency.value = 5.5;
+            lfoGain.gain.value = 1.8;
+            lfo.connect(osc.frequency);
+            
+            osc.frequency.value = freq;
+            
+            gainNode.gain.setValueAtTime(0, startTime);
+            gainNode.gain.linearRampToValueAtTime(0.15, startTime + 0.05);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            lfo.start(startTime);
+            osc.start(startTime);
+            
+            lfo.stop(startTime + duration);
+            osc.stop(startTime + duration);
+        }
+
+        function scheduler() {
+            while (nextNoteTime < audioCtx.currentTime + 0.1) {
+                const currentPattern = melodyPattern[noteIndex];
+                const freq = noteFreqs[currentPattern.note];
+                if (freq) {
+                    playTone(freq, nextNoteTime, currentPattern.dur * 2.0);
+                }
+                nextNoteTime += currentPattern.dur * 1.5;
+                noteIndex = (noteIndex + 1) % melodyPattern.length;
+            }
+            musicTimer = setTimeout(scheduler, 25);
+        }
+
+        function startMusic() {
+            if (isMusicPlaying) return;
+            
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            
+            nextNoteTime = audioCtx.currentTime;
+            scheduler();
+            isMusicPlaying = true;
+            
+            document.getElementById('musicIcon').className = "fa-solid fa-heart text-romantic-500 animate-pulse";
+            document.getElementById('musicPulse').classList.remove('opacity-0');
+            document.getElementById('musicLabel').innerText = "Matikan Musik";
+        }
+
+        function stopMusic() {
+            if (!isMusicPlaying) return;
+            clearTimeout(musicTimer);
+            isMusicPlaying = false;
+            
+            document.getElementById('musicIcon').className = "fa-solid fa-music text-romantic-dark";
+            document.getElementById('musicPulse').classList.add('opacity-0');
+            document.getElementById('musicLabel').innerText = "Putar Musik";
+        }
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+    </script>
+
+    <!-- CORE INTERACTION, TYPEWRITER, GEMINI API AND CANVAS SCRIPTS -->
+    <script>
+        const canvas = document.getElementById('heartCanvas');
+        const ctx = canvas.getContext('2d');
+        let hearts = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class BackgroundHeart {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 20;
+                this.size = Math.random() * 15 + 8;
+                this.speed = Math.random() * 0.8 + 0.4;
+                this.opacity = Math.random() * 0.5 + 0.25;
+                this.wobble = Math.random() * 1.5 - 0.75;
+                this.wobbleSpeed = Math.random() * 0.02 + 0.01;
+                this.wobbleVal = Math.random() * Math.PI;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = `rgba(255, 182, 193, ${this.opacity})`;
+                ctx.beginPath();
+                
+                const topY = this.y - this.size / 2;
+                ctx.moveTo(this.x, this.y);
+                ctx.bezierCurveTo(this.x - this.size, topY, this.x - this.size * 1.5, this.y - this.size * 1.5, this.x, this.y - this.size * 2.2);
+                ctx.bezierCurveTo(this.x + this.size * 1.5, this.y - this.size * 1.5, this.x + this.size, topY, this.x, this.y);
+                
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+            update() {
+                this.y -= this.speed;
+                this.wobbleVal += this.wobbleSpeed;
+                this.x += Math.sin(this.wobbleVal) * 0.5;
+
+                if (this.y < -30) {
+                    this.reset();
+                }
+            }
+        }
+
+        function initHearts() {
+            hearts = [];
+            for (let i = 0; i < 35; i++) {
+                hearts.push(new BackgroundHeart());
+            }
+        }
+        initHearts();
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let heart of hearts) {
+                heart.update();
+                heart.draw();
+            }
+            requestAnimationFrame(animate);
+        }
+        
+        window.onload = function() {
+            animate();
+        };
+
+        const letterText = `Sayangku, Yolanda Abigail Heryanto ❤️💖
+
+Terima kasih ya sudah hadir di hidupku. Kamu adalah alasan kenapa setiap detik hari-hariku terasa jauh lebih indah, hangat, dan berwarna.
+
+Aku bersyukur sekali bisa mengenalmu, tertawa bersamamu, dan mencintaimu dengan tulus.
+
+Semoga kita selalu bersama, saling menjaga, saling menguatkan, dan terus menciptakan memori indah lainnya di setiap langkah ke depan.
+
+Aku sayang banget sama kamu, hari ini, besok, dan seterusnya. ❤️
+
+Forever with you. 💕`;
+
+        let textIndex = 0;
+        const typewriterElement = document.getElementById('typewriterTarget');
+
+        function startTypewriter() {
+            if (textIndex < letterText.length) {
+                typewriterElement.textContent += letterText.charAt(textIndex);
+                textIndex++;
+                
+                const char = letterText.charAt(textIndex - 1);
+                let delay = 35;
+                if (char === '.' || char === '❤️' || char === '💖') delay = 500;
+                else if (char === ',') delay = 250;
+                
+                setTimeout(startTypewriter, delay);
+            } else {
+                document.getElementById('typingCursor').style.display = 'none';
+                
+                const sig = document.getElementById('signatureBlock');
+                const action = document.getElementById('actionArea');
+                sig.classList.remove('opacity-0');
+                action.classList.remove('opacity-0');
+                action.classList.remove('translate-y-4');
+            }
+        }
+
+        function openLetter() {
+            startMusic();
+
+            const flap = document.getElementById('envelopeFlap');
+            flap.style.transform = 'rotateX(180deg) translateY(2px)';
+            flap.style.zIndex = '5';
+
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#FF6B6B', '#FF8787', '#FFA8A8', '#FFD1DC', '#FFFFFF'],
+                shapes: ['heart']
+            });
+
+            setTimeout(() => {
+                const envScreen = document.getElementById('envelopeScreen');
+                const letScreen = document.getElementById('letterScreen');
+                const header = document.getElementById('headerSection');
+
+                header.classList.add('scale-75', 'opacity-50');
+                envScreen.classList.add('scale-95', 'opacity-0');
+                
+                setTimeout(() => {
+                    envScreen.classList.add('hidden');
+                    letScreen.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        letScreen.classList.remove('scale-95', 'opacity-0');
+                        letScreen.classList.add('scale-100', 'opacity-100');
+                        
+                        setTimeout(startTypewriter, 800);
+                    }, 50);
+                }, 400);
+
+            }, 800);
+        }
+
+        function sendVirtualHug() {
+            const duration = 4 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#FF1493', '#FF69B4', '#FFB6C1', '#FFC0CB', '#FFF0F5'],
+                    shapes: ['heart']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#FF1493', '#FF69B4', '#FFB6C1', '#FFC0CB', '#FFF0F5'],
+                    shapes: ['heart']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            const modal = document.getElementById('hugModal');
+            const card = document.getElementById('hugModalCard');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                card.classList.remove('scale-90');
+                card.classList.add('scale-100');
+            }, 50);
+        }
+
+        function closeHugModal() {
+            const modal = document.getElementById('hugModal');
+            const card = document.getElementById('hugModalCard');
+            modal.classList.add('opacity-0');
+            card.classList.remove('scale-100');
+            card.classList.add('scale-90');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 500);
+        }
+
+        /* GEMINI API INTEGRATION & LOGIC WITH EXPONENTIAL BACKOFF */
+        const apiKey = ""; // Set dynamically by the environment
+
+        function setPreset(text) {
+            document.getElementById('aiInput').value = text;
+        }
+
+        async function callGemini(userPrompt, systemPrompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    }
+                } catch (error) {
+                    // Fail silently during retries as instructed
+                }
+                // Exponential backoff
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("Bintang-bintang sedang beristirahat. Silakan coba lagi sebentar lagi.");
+        }
+
+        async function askGemini() {
+            const inputField = document.getElementById('aiInput');
+            const userMessage = inputField.value.trim();
+            if (!userMessage) return;
+
+            const btnText = document.getElementById('aiBtnText');
+            const spinner = document.getElementById('aiSpinner');
+            const submitBtn = document.getElementById('aiSubmitBtn');
+            const responseContainer = document.getElementById('aiResponseContainer');
+            const responseText = document.getElementById('aiResponseText');
+
+            // Disable UI during generating
+            submitBtn.disabled = true;
+            btnText.classList.add('hidden');
+            spinner.classList.remove('hidden');
+
+            const systemPrompt = `Kamu adalah kekasih virtual yang sangat romantis, pengertian, manja, lembut, penuh kasih sayang, dan perhatian khusus untuk Yolanda Abigail Heryanto.
+Tugasmu adalah membalas bisikan hati atau pesan yang dikirimkan oleh Yolanda. 
+Aturan balasan:
+1. Panggil dia dengan nama panggilannya yang manis seperti "Yolanda cantikku", "Yolanda sayang", "Sayangku Yolanda", atau panggilan manis serupa lainnya.
+2. Jawab pesannya dengan empati mendalam. Jika dia lelah, hiburlah dengan hangat. Jika dia kangen, katakan bahwa kamu jauh lebih kangen dan ingin memeluknya erat. Jika dia minta digombali, berikan gombalan yang kreatif, manis, lucu, dan tidak murahan.
+3. Jaga agar tanggapan tetap berkisar antara 2-4 kalimat yang indah dan bermakna agar tetap asyik dibaca.
+4. Gunakan bahasa Indonesia yang santai, romantis, hangat, dan menggemaskan. Gunakan emoji manis sesekali (❤️, 🥺, 🥰, 💖).`;
+
+            try {
+                const answer = await callGemini(userMessage, systemPrompt);
+                
+                // Show response container
+                responseContainer.classList.remove('hidden');
+                responseText.textContent = "";
+                
+                // Beautiful inner typewriter effect for Gemini response
+                let ansIndex = 0;
+                function writeResponse() {
+                    if (ansIndex < answer.length) {
+                        responseText.textContent += answer.charAt(ansIndex);
+                        ansIndex++;
+                        setTimeout(writeResponse, 20);
+                    }
+                }
+                writeResponse();
+
+                // Sparkles confetti for magical AI response
+                confetti({
+                    particleCount: 40,
+                    angle: 90,
+                    spread: 60,
+                    colors: ['#FFC0CB', '#FFB6C1', '#FF69B4']
+                });
+
+            } catch (error) {
+                responseContainer.classList.remove('hidden');
+                responseText.innerHTML = `<span class="text-romantic-dark font-semibold">Maaf ya, sayang... Koneksi cinta kita sedang terganggu bintang-bintang di langit. Coba bisikkan sekali lagi ya! ❤️</span>`;
+            } finally {
+                // Re-enable UI
+                submitBtn.disabled = false;
+                btnText.classList.remove('hidden');
+                spinner.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
